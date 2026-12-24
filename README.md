@@ -6,6 +6,25 @@
 
 <a href="https://vercel.com?utm_source=ritz078&utm_campaign=oss" target="_blank"><img src="https://www.datocms-assets.com/31049/1618983297-powered-by-vercel.svg" alt="Vercel" style="height:40px;"/></a>
 
+## Local development
+
+Use Node.js 20, as specified in `package.json`. From the repository root, run:
+
+```sh
+yarn install --frozen-lockfile
+yarn dev
+```
+
+Keep install scripts enabled so `patch-package` can apply the checked-in [dependency patches](patches/). Open the local URL printed by Next.js.
+
+To investigate Markdown conversion, open `/markdown-to-html` and compare the editor output with the underlying parser. For example, run this in a second terminal from the project root:
+
+```sh
+node -e 'console.log(require("markdown").markdown.toHTML("- one\n- two"))'
+```
+
+The [Markdown converter](pages/markdown-to-html.tsx) calls the same parser. Comparing the two outputs helps distinguish conversion behavior from preview rendering.
+
 ## Sponsors
 
 <table>
